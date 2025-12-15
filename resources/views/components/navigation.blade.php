@@ -15,9 +15,12 @@
             </button>
           </div>
 
-          <!-- Links -->
+         
           
+        
 
+
+             <!-- Links -->
           <div class="space-y-6 border-t border-gray-200 px-4 py-6">
             <div class="flow-root">
               <a href="{{route('home')}}" class="-m-2 block p-2 font-medium text-gray-900">Accueil</a>

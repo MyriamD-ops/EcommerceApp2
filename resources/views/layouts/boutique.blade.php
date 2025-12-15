@@ -16,9 +16,11 @@
     </head>
     
     <body>
+       <x-banner /> 
+
 
     <main id="content">
-
+     
     <x-navigation />
     
     <div>
