@@ -129,6 +129,10 @@ public function getOrCreateCart()
 
 
 
+
+
+
+
     /**
      * Un utilisateur peut avoir plusieurs commandes
      * Relation One-to-Many
