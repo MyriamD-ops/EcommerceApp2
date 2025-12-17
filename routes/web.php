@@ -7,6 +7,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\CheckoutController;
 //use App\Http\Controllers\CartController;
 
 // Page d'accueil
@@ -17,6 +18,7 @@ Route::get('/products', [ProductController::class, 'index'])->name('products.ind
 Route::get('/products/{product:slug}', [ProductController::class, 'show'])->name('products.show');
 
 // Catégories
+Route::get('/categories', [ProductController::class, 'category'])->name('categories');
 Route::get('/categories/{category:slug}', [ProductController::class, 'category'])->name('categories.show');
 
 // Panier (authentification requise)
@@ -27,6 +29,17 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/cart/remove/{cartItem}', [CartController::class, 'remove'])->name('cart.remove');
     Route::delete('/cart/clear', [CartController::class, 'clear'])->name('cart.clear');
 });
+
+
+// Processus de commande (authentification requise)
+Route::middleware(['auth'])->group(function () {
+    // ... routes panier existantes ...
+    
+    Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
+    Route::post('/checkout', [CheckoutController::class, 'process'])->name('checkout.process');
+    Route::get('/checkout/success/{order}', [CheckoutController::class, 'success'])->name('checkout.success');
+});
+
 
 ;
 

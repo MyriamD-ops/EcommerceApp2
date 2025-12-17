@@ -63,7 +63,7 @@ class ProductController extends Controller
             ->withCount('activeProducts')
             ->get();
 
-        return view('products.index', compact('products', 'categories'));
+        return view('products.categories', compact('products', 'categories'));
     }
 
     /**
