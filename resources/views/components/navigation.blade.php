@@ -92,7 +92,10 @@
               <span aria-hidden="true" class="h-6 w-px bg-gray-200"></span>
                <a href="{{route('products.index')}}" class="text-sm font-medium text-gray-700 hover:text-gray-800">Produits</a>
               <span aria-hidden="true" class="h-6 w-px bg-gray-200"></span>
-               <a href="{{route('categories')}}" class="text-sm font-medium text-gray-700 hover:text-gray-800">Catégories</a>
+              @auth
+               <a href="{{route('customer')}}" class="text-sm font-medium text-gray-700 hover:text-gray-800">Mes commandes</a>  
+              @endauth
+              
 
 
               <span aria-hidden="true" class="h-6 w-px bg-gray-200"></span>
