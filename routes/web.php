@@ -32,12 +32,15 @@ Route::middleware(['auth'])->group(function () {
 
 
 // Processus de commande (authentification requise)
-Route::middleware(['auth'])->group(function () {
+    Route::middleware(['auth'])->group(function () {
     // ... routes panier existantes ...
     
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
     Route::post('/checkout', [CheckoutController::class, 'process'])->name('checkout.process');
-    Route::get('/checkout/success/{order}', [CheckoutController::class, 'success'])->name('checkout.success');
+  //Route::get('/checkout/success/{order}', [CheckoutController::class, 'success'])->name('checkout.success');
+ //   Route::get('/checkout', [CheckoutController::class, 'teststripe'])->name('teststripe');
+  Route::get('/checkout/success/{order}', [CheckoutController::class, 'success'])->name('checkout.success');
+    Route::get('/checkout/cancel', [CheckoutController::class, 'cancel'])->name('checkout.cancel');
 });
 
 
