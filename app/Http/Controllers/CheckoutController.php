@@ -167,7 +167,7 @@ class CheckoutController extends Controller
     public function success(Order $order)
     {
         // Vérifie que la commande appartient à l'utilisateur connecté
-      
+       return view('checkout.success', compact('order'));
       
     }
 
